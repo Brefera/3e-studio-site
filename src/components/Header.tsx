@@ -1,8 +1,16 @@
 import { Link, NavLink } from 'react-router-dom'
+import { holidayPromoNote, isHolidayPromoActive } from '../data/products'
 
 export function Header() {
   return (
     <header className="site-header">
+      {isHolidayPromoActive ? (
+        <div className="holiday-ribbon">
+          <span aria-hidden="true">🎄</span>
+          <Link to="/boutique">{holidayPromoNote}</Link>
+          <span aria-hidden="true">🎁</span>
+        </div>
+      ) : null}
       <div className="container header-inner">
         <Link className="brand" to="/" aria-label="Accueil Onction">
           <img src="/images/branding/logo-transparent.png" alt="Logo Onction" className="brand-logo" />

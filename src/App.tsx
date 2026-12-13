@@ -1,6 +1,7 @@
 import { Navigate, Route, Routes } from 'react-router-dom'
 import { Footer } from './components/Footer'
 import { Header } from './components/Header'
+import { isHolidayPromoActive } from './data/products'
 import { AdminDashboardPage } from './pages/AdminDashboardPage'
 import { AdminLoginPage } from './pages/AdminLoginPage'
 import { CatalogPage } from './pages/CatalogPage'
@@ -22,6 +23,13 @@ function App() {
 
   return (
     <div className="site-shell">
+      {!isAdminRoute && isHolidayPromoActive ? (
+        <div className="snowfall" aria-hidden="true">
+          {Array.from({ length: 18 }, (_, index) => (
+            <span key={index}>❄</span>
+          ))}
+        </div>
+      ) : null}
       {!isAdminRoute ? <Header /> : null}
 
       <main>

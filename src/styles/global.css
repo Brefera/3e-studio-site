@@ -948,3 +948,71 @@ textarea {
     min-height: 280px;
   }
 }
+
+/* Décoration Noël & Nouvel An */
+.holiday-ribbon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 0.5rem 1rem;
+  background: linear-gradient(90deg, #7a1f2a, #a3262f 50%, #1f5c3a);
+  color: #fff;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-align: center;
+  border-bottom: 3px dashed #e8c873;
+}
+
+.holiday-ribbon a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.snowfall {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.snowfall span {
+  position: absolute;
+  top: -2rem;
+  color: #c9d8e6;
+  text-shadow: 0 0 4px rgba(255, 255, 255, 0.9);
+  opacity: 0.85;
+  animation: snow-fall 14s linear infinite;
+}
+
+.snowfall span:nth-child(3n) { font-size: 0.7rem; animation-duration: 18s; }
+.snowfall span:nth-child(3n + 1) { font-size: 1rem; animation-duration: 12s; }
+.snowfall span:nth-child(3n + 2) { font-size: 1.3rem; animation-duration: 16s; }
+.snowfall span:nth-child(1) { left: 2.0%; animation-delay: -0s; }
+.snowfall span:nth-child(2) { left: 7.6%; animation-delay: -7s; }
+.snowfall span:nth-child(3) { left: 13.2%; animation-delay: -0s; }
+.snowfall span:nth-child(4) { left: 18.8%; animation-delay: -7s; }
+.snowfall span:nth-child(5) { left: 24.4%; animation-delay: -0s; }
+.snowfall span:nth-child(6) { left: 30.0%; animation-delay: -7s; }
+.snowfall span:nth-child(7) { left: 35.6%; animation-delay: -0s; }
+.snowfall span:nth-child(8) { left: 41.2%; animation-delay: -7s; }
+.snowfall span:nth-child(9) { left: 46.8%; animation-delay: -0s; }
+.snowfall span:nth-child(10) { left: 52.4%; animation-delay: -7s; }
+.snowfall span:nth-child(11) { left: 58.0%; animation-delay: -0s; }
+.snowfall span:nth-child(12) { left: 63.6%; animation-delay: -7s; }
+.snowfall span:nth-child(13) { left: 69.2%; animation-delay: -0s; }
+.snowfall span:nth-child(14) { left: 74.8%; animation-delay: -7s; }
+.snowfall span:nth-child(15) { left: 80.4%; animation-delay: -0s; }
+.snowfall span:nth-child(16) { left: 86.0%; animation-delay: -7s; }
+.snowfall span:nth-child(17) { left: 91.6%; animation-delay: -0s; }
+.snowfall span:nth-child(18) { left: 97.2%; animation-delay: -7s; }
+
+@keyframes snow-fall {
+  to { transform: translate3d(2rem, 110vh, 0) rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snowfall { display: none; }
+}

@@ -1,14 +1,20 @@
 import type { Product } from '../types'
 
+const HOLIDAY_PROMO_END = new Date(2027, 0, 1).getTime()
+export const isHolidayPromoActive = Date.now() < HOLIDAY_PROMO_END
+export const holidayPromoNote = 'Promo Noël & Nouvel An : 8 000 FCFA jusqu’au 1er janvier 2027.'
+const tshirtPrice = isHolidayPromoActive ? 8000 : 8500
+const tshirtBadge = isHolidayPromoActive ? 'Promo Noël' : 'Lancement'
+
 export const defaultProducts: Product[] = [
   {
     id: 'onction-blanc',
     name: 'Onction Blanc',
     description:
       'Un tee-shirt oversize, coupe carrée, en coton doux de très bonne qualité. Un essentiel simple, confortable et intemporel.',
-    price: 8500,
+    price: tshirtPrice,
     originalPrice: 10000,
-    badge: 'Lancement',
+    badge: tshirtBadge,
     status: 'available',
     mainImage: '/images/products/tshirt-blanc.png',
     gallery: [
@@ -31,9 +37,9 @@ export const defaultProducts: Product[] = [
     name: 'Onction Noir',
     description:
       'Un tee-shirt oversize, coupe carrée, en coton doux de très bonne qualité. Un essentiel simple, confortable et intemporel.',
-    price: 8500,
+    price: tshirtPrice,
     originalPrice: 10000,
-    badge: 'Lancement',
+    badge: tshirtBadge,
     status: 'available',
     mainImage: '/images/products/tshirt-noir.png',
     gallery: [
@@ -67,8 +73,44 @@ export function getCatalogProducts(): Product[] {
     }
 
     const parsed = JSON.parse(raw) as Product[]
-    return Array.isArray(parsed) && parsed.length > 0 ? parsed : defaultProducts
+    if (!Array.isArray(parsed) || parsed.length === 0) {
+      localStorage.setItem('3e-studio-products', JSON.stringify(defaultProducts))
+      return defaultProducts
+    }
+
+    const canonicalIds = new Set(defaultProducts.map((product) => product.id))
+    const hasCanonicalProducts = parsed.every((product) => canonicalIds.has(product.id))
+
+    if (!hasCanonicalProducts) {
+      localStorage.setItem('3e-studio-products', JSON.stringify(defaultProducts))
+      return defaultProducts
+    }
+
+    return parsed.map((product) => {
+      const canonical = defaultProducts.find((item) => item.id === product.id)
+      if (!canonical) {
+        return product
+      }
+
+      return {
+        ...canonical,
+        ...product,
+        id: canonical.id,
+        name: canonical.name,
+        description: canonical.description,
+        price: canonical.price,
+        originalPrice: canonical.originalPrice,
+        badge: canonical.badge,
+        status: canonical.status,
+        mainImage: canonical.mainImage,
+        gallery: canonical.gallery,
+        colors: canonical.colors,
+        designColors: canonical.designColors,
+        sizes: canonical.sizes,
+      }
+    })
   } catch {
+    localStorage.setItem('3e-studio-products', JSON.stringify(defaultProducts))
     return defaultProducts
   }
 }

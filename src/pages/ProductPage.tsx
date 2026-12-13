@@ -1,9 +1,14 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useMemo, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
-import { findProductById, getCatalogProducts } from '../data/products'
+import { findProductById, getCatalogProducts, holidayPromoNote, isHolidayPromoActive } from '../data/products'
 import { formatPrice } from '../utils/currency'
 
 export function ProductPage() {
+  const { productId } = useParams()
+  return <ProductView key={productId ?? ''} />
+}
+
+function ProductView() {
   const navigate = useNavigate()
   const { productId } = useParams()
   const catalogProducts = getCatalogProducts()
@@ -13,15 +18,6 @@ export function ProductPage() {
   const [selectedDesignColor, setSelectedDesignColor] = useState(product?.designColors?.[0]?.name ?? '')
   const [selectedSize, setSelectedSize] = useState(product?.sizes[0] ?? '')
   const [quantity, setQuantity] = useState(1)
-
-  useEffect(() => {
-    if (product) {
-      setSelectedColor(product.colors[0]?.name ?? '')
-      setSelectedDesignColor(product.designColors?.[0]?.name ?? '')
-      setSelectedSize(product.sizes[0] ?? '')
-      setQuantity(1)
-    }
-  }, [product])
 
   if (!product) {
     return (
@@ -61,7 +57,7 @@ export function ProductPage() {
             <span>{formatPrice(product.price)}</span>
             {product.originalPrice ? <span className="product-price-old">{formatPrice(product.originalPrice)}</span> : null}
           </div>
-          <p className="promo-note">Jusqu’au 1er décembre : 8 500 FCFA. À partir du 1er décembre : 10 000 FCFA.</p>
+          {isHolidayPromoActive ? <p className="promo-note">{holidayPromoNote}</p> : null}
           <p className="product-description">{product.description}</p>
 
           <div className="option-group">

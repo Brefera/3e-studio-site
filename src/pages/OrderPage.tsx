@@ -19,6 +19,12 @@ type FormState = {
   comment: string
 }
 
+function createOrderNumber() {
+  const datePart = new Date().toISOString().slice(0, 10).replace(/-/g, '')
+  const randomPart = String(Math.floor(Math.random() * 900 + 100))
+  return `CMD-${datePart}-${randomPart}`
+}
+
 export function OrderPage() {
   const location = useLocation() as {
     state?: { productId?: string; selectedColor?: string; selectedDesignColor?: string; selectedSize?: string; quantity?: number }
@@ -124,7 +130,7 @@ export function OrderPage() {
     }
 
     setSubmittedOrder(confirmation)
-    setOrderNumber(`CMD-${new Date().toISOString().slice(0, 10).replace(/-/g, '')}-${String(Math.floor(Math.random() * 900 + 100))}`)
+    setOrderNumber(createOrderNumber())
     setWhatsappUrl(url)
     setSuccessMessage('Vérification réussie : votre commande est prête. Ouvrez WhatsApp pour finaliser votre commande.')
     setIsSubmitting(false)

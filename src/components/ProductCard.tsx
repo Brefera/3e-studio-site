@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import { holidayPromoNote, isHolidayPromoActive } from '../data/products'
 import type { Product } from '../types'
 import { formatPrice } from '../utils/currency'
 
@@ -19,7 +20,7 @@ export function ProductCard({ product }: { product: Product }) {
             </div>
           </div>
 
-          <p className="promo-caption">Jusqu’au 1er décembre : 8 500 FCFA</p>
+          {isHolidayPromoActive ? <p className="promo-caption">{holidayPromoNote}</p> : null}
 
           <h3>{product.name}</h3>
           <span className="text-link">Consulter le produit</span>
